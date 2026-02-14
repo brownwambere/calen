@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body { background-color: #fce4ec; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Arial', sans-serif; overflow: hidden; margin: 0; }
+        .container { text-align: center; background: white; padding: 50px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        h1 { color: #333; margin-bottom: 30px; }
+        .buttons { position: relative; height: 60px; }
+        button { padding: 15px 30px; font-size: 18px; border-radius: 50px; border: none; cursor: pointer; transition: 0.2s; }
+        #yes { background-color: #ff2c7d; color: white; margin-right: 10px; }
+        #no { background-color: #eee; color: #555; position: absolute; }
+        #gif { display: none; margin-top: 20px; }
+        img { width: 200px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="gif">
+            <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Happy Cat">
+            <h2>Yay! See you then! ❤️</h2>
+        </div>
+        <div id="main-content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIyeGZia3I4bmMwaGZqZzR4bmMwaGZqZzR4bmMwaGZqZzR4bmMwaGZqZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3o7TKoWXm3okO1kgHC/giphy.gif" width="100">
+            <h1>hellen , deborah, will you be my valentine?</h1>
+            <div class="buttons">
+                <button id="yes">Yes</button>
+                <button id="no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noButton = document.getElementById("no");
+        const yesButton = document.getElementById("yes");
+        const gifDiv = document.getElementById("gif");
+        const mainContent = document.getElementById("main-content");
+
+        // The "Jump" logic from your screenshot
+        noButton.addEventListener("mouseover", () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noButton.style.left = x + "px";
+            noButton.style.top = y + "px";
+        });
+
+        yesButton.addEventListener("click", () => {
+            mainContent.style.display = "none";
+            gifDiv.style.display = "block";
+        });
+    </script>
+</body>
+</html>
